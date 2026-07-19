@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>سيلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0b0818;
+    --bg-mid:#1c1240;
+    --twilight:#242a6b;
+    --rose-gold:#e3ac8e;
+    --emerald:#4fbf94;
+    --ink:#f3ecff;
+    --ink-dim:#c9beea;
+    --ahmed:#7fb8e0;
+    --cely:#e3ac8e;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg-deep);
+    color:var(--ink);
+    font-family:'Tajawal',sans-serif;
+    overflow-x:hidden;
+    position:relative;
+    min-height:100vh;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- Ambient cosmic background ---------- */
+  #stage{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(36,42,107,0.55), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 80% 100%, rgba(227,172,142,0.12), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 10% 90%, rgba(79,191,148,0.10), transparent 60%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+  }
+
+  #stars{position:fixed; inset:0; z-index:0; pointer-events:none;}
+
+  main{position:relative; z-index:2;}
+
+  ::selection{background:var(--rose-gold); color:var(--bg-deep);}
+
+  /* ---------- Scrollbar ---------- */
+  ::-webkit-scrollbar{width:8px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--ahmed),var(--cely)); border-radius:8px;}
+
+  /* ---------- Sections shared ---------- */
+  section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:8vh 6vw;
+    text-align:center;
+    position:relative;
+  }
+
+  .eyebrow{
+    font-family:'Tajawal',sans-serif;
+    font-weight:300;
+    letter-spacing:0.35em;
+    font-size:0.72rem;
+    color:var(--ink-dim);
+    text-transform:uppercase;
+    margin-bottom:1.6rem;
+    opacity:0.75;
+  }
+
+  h1,h2{
+    font-family:'Aref Ruqaa', serif;
+    font-weight:700;
+    line-height:1.35;
+  }
+
+  p{
+    font-family:'Tajawal',sans-serif;
+    font-weight:300;
+    line-height:2.1;
+    color:var(--ink-dim);
+    max-width:640px;
+    font-size:1.08rem;
+  }
+
+  .divider{
+    width:1px;
+    height:60px;
+    margin:3rem auto;
+    background:linear-gradient(var(--ahmed), var(--cely));
+    opacity:0.5;
+    animation:pulseline 3s ease-in-out infinite;
+  }
+  @keyframes pulseline{
+    0%,100%{opacity:0.25; height:50px;}
+    50%{opacity:0.75; height:70px;}
+  }
+
+  /* ---------- HERO ---------- */
+  #hero{
+    padding-top:10vh;
+  }
+
+  .orb-wrap{
+    position:relative;
+    width:min(70vw, 340px);
+    height:min(70vw, 340px);
+    margin-bottom:3rem;
+  }
+
+  .orb{
+    position:absolute;
+    top:50%;
+    width:38%;
+    aspect-ratio:1/1;
+    border-radius:50%;
+    filter:blur(0.4px);
+    animation:orbit 7s ease-in-out infinite;
+    mix-blend-mode:screen;
+  }
+  .orb-ahmed{
+    left:50%;
+    background:radial-gradient(circle at 35% 35%, #bfe0ff, var(--ahmed) 55%, transparent 78%);
+    box-shadow:0 0 55px 10px rgba(127,184,224,0.55);
+    transform:translate(-90%,-50%);
+    animation-name:orbitA;
+  }
+  .orb-cely{
+    left:50%;
+    background:radial-gradient(circle at 65% 35%, #ffe3d0, var(--cely) 55%, transparent 78%);
+    box-shadow:0 0 55px 10px rgba(227,172,142,0.55);
+    transform:translate(-10%,-50%);
+    animation-name:orbitB;
+  }
+
+  @keyframes orbitA{
+    0%,100%{ transform:translate(-90%,-50%) scale(1); }
+    50%{ transform:translate(-58%,-50%) scale(1.06); }
+  }
+  @keyframes orbitB{
+    0%,100%{ transform:translate(-10%,-50%) scale(1); }
+    50%{ transform:translate(-42%,-50%) scale(1.06); }
+  }
+
+  .orb-core{
+    position:absolute;
+    left:50%; top:50%;
+    width:14%;
+    aspect-ratio:1/1;
+    border-radius:50%;
+    background:radial-gradient(circle, #ffffff, var(--emerald) 60%, transparent 80%);
+    transform:translate(-50%,-50%) scale(0);
+    opacity:0;
+    animation:coreflash 7s ease-in-out infinite;
+    box-shadow:0 0 40px 14px rgba(79,191,148,0.6);
+  }
+  @keyframes coreflash{
+    0%,42%{ transform:translate(-50%,-50%) scale(0); opacity:0;}
+    50%{ transform:translate(-50%,-50%) scale(1.4); opacity:1;}
+    58%,100%{ transform:translate(-50%,-50%) scale(0); opacity:0;}
+  }
+
+  h1.title{
+    font-size:clamp(2.3rem, 7vw, 4rem);
+    background:linear-gradient(90deg, var(--ahmed), var(--ink) 45%, var(--cely));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    margin-bottom:1.2rem;
+  }
+
+  .subtitle{
+    font-size:clamp(1rem, 2.4vw, 1.25rem);
+    color:var(--ink-dim);
+    font-weight:400;
+    max-width:560px;
+    margin-bottom:2rem;
+  }
+
+  .scroll-cue{
+    margin-top:4rem;
+    font-size:0.75rem;
+    letter-spacing:0.3em;
+    color:var(--ink-dim);
+    opacity:0.6;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0.6rem;
+  }
+  .scroll-cue span{
+    width:1px; height:34px;
+    background:linear-gradient(var(--ink-dim), transparent);
+    animation:cue 2s ease-in-out infinite;
+  }
+  @keyframes cue{
+    0%{ transform:scaleY(0); transform-origin:top;}
+    50%{ transform:scaleY(1); transform-origin:top;}
+    50.01%{ transform-origin:bottom;}
+    100%{ transform:scaleY(0); transform-origin:bottom;}
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(26px);
+    transition:opacity 1s cubic-bezier(.16,.8,.24,1), transform 1s cubic-bezier(.16,.8,.24,1);
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- Mirror section ---------- */
+  #mirror{
+    background:radial-gradient(ellipse 60% 40% at 50% 50%, rgba(36,42,107,0.35), transparent 70%);
+  }
+
+  .mirror-frame{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:0;
+    margin-bottom:2.6rem;
+    width:100%;
+    max-width:480px;
+  }
+  .mirror-word{
+    font-family:'Aref Ruqaa', serif;
+    font-size:clamp(2.4rem, 9vw, 4.2rem);
+    font-weight:700;
+    position:relative;
+    color:var(--ink);
+  }
+  .mirror-word.flip{
+    transform:scaleX(-1);
+    color:var(--rose-gold);
+    opacity:0.55;
+    filter:blur(0.3px);
+  }
+  .mirror-axis{
+    width:1px;
+    align-self:stretch;
+    background:linear-gradient(var(--ahmed), var(--emerald), var(--cely));
+    margin:0 1.2rem;
+    opacity:0.6;
+  }
+
+  .mirror-text{
+    font-size:clamp(1.6rem, 4vw, 2.2rem);
+    font-family:'Aref Ruqaa', serif;
+    font-weight:700;
+    line-height:1.9;
+    margin-bottom:1.6rem;
+    color:var(--ink);
+  }
+  .mirror-text .accent{
+    color:var(--rose-gold);
+  }
+  .mirror-text .accent2{
+    color:var(--ahmed);
+  }
+
+  /* ---------- Trust letter section ---------- */
+  #letter{
+    background:linear-gradient(180deg, transparent, rgba(28,18,64,0.5), transparent);
+  }
+  .letter-card{
+    max-width:600px;
+    padding:3rem 2.2rem;
+    border-radius:20px;
+    background:linear-gradient(160deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+    border:1px solid rgba(227,172,142,0.18);
+    backdrop-filter:blur(6px);
+    box-shadow:0 30px 80px -30px rgba(0,0,0,0.6), inset 0 0 40px rgba(127,184,224,0.04);
+  }
+  .letter-card p{
+    color:var(--ink);
+    font-size:1.12rem;
+    margin-bottom:1.3rem;
+  }
+  .signature{
+    margin-top:2rem;
+    font-family:'Aref Ruqaa', serif;
+    font-size:1.6rem;
+    color:var(--rose-gold);
+  }
+
+  /* ---------- Reveal button section ---------- */
+  #reveal-section{
+    position:relative;
+  }
+  .reveal-btn{
+    position:relative;
+    padding:1.1rem 3.2rem;
+    font-family:'Tajawal',sans-serif;
+    font-size:1.05rem;
+    font-weight:500;
+    letter-spacing:0.03em;
+    color:var(--bg-deep);
+    background:linear-gradient(100deg, var(--ahmed), var(--rose-gold));
+    border:none;
+    border-radius:100px;
+    cursor:pointer;
+    overflow:hidden;
+    box-shadow:0 10px 40px -8px rgba(227,172,142,0.55);
+    transition:transform 0.4s cubic-bezier(.16,.8,.24,1), box-shadow 0.4s;
+  }
+  .reveal-btn:hover{
+    transform:translateY(-3px) scale(1.03);
+    box-shadow:0 16px 50px -8px rgba(227,172,142,0.75);
+  }
+  .reveal-btn:active{ transform:translateY(0) scale(0.98); }
+  .reveal-btn:focus-visible{ outline:2px solid var(--emerald); outline-offset:4px; }
+
+  #particle-canvas{
+    position:fixed;
+    inset:0;
+    z-index:50;
+    pointer-events:none;
+  }
+
+  .hidden-message{
+    margin-top:2.6rem;
+    max-width:560px;
+    opacity:0;
+    max-height:0;
+    overflow:hidden;
+    transition:opacity 1.1s ease, max-height 1.4s ease;
+  }
+  .hidden-message.show{
+    opacity:1;
+    max-height:600px;
+  }
+  .hidden-message p{
+    font-size:1.15rem;
+    color:var(--ink);
+  }
+  .hidden-message .mark{
+    color:var(--emerald);
+    font-family:'Aref Ruqaa', serif;
+    font-size:1.4rem;
+    display:block;
+    margin-top:1.4rem;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:6vh 6vw 8vh;
+    text-align:center;
+    color:var(--ink-dim);
+    font-size:0.8rem;
+    letter-spacing:0.08em;
+    opacity:0.6;
+  }
+  footer .heart{
+    color:var(--rose-gold);
+    display:inline-block;
+    animation:beat 1.8s ease-in-out infinite;
+  }
+  @keyframes beat{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.25); }
+  }
+
+  @media (max-width:560px){
+    .letter-card{ padding:2.2rem 1.4rem; }
+    section{ padding:7vh 6vw; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<div id="stage"></div>
+<canvas id="particle-canvas"></canvas>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="eyebrow">أحمد ⟡ سيلي</div>
+    <div class="orb-wrap" aria-hidden="true">
+      <div class="orb orb-ahmed"></div>
+      <div class="orb orb-cely"></div>
+      <div class="orb-core"></div>
+    </div>
+    <h1 class="title">إلى سيلي</h1>
+    <p class="subtitle">هنا مكان صغير صنعته لكِ وحدكِ، من قلبٍ وجد نفسه فجأة أمام انعكاسه.</p>
+    <div class="scroll-cue"><span></span>انزلي بهدوء</div>
+  </section>
+
+  <!-- INTRO HOOK -->
+  <section id="intro">
+    <div class="eyebrow reveal">يومان فقط</div>
+    <h2 class="mirror-text reveal">
+      أجمل يومين في حياتي… <br>
+      لم يكونا كافيَين <span class="accent">ليُشبعا الدهشة</span>،<br>
+      لكنّهما كانا <span class="accent2">كافيَين تمامًا</span> ليُخبراني<br>
+      أنّ هناك أرواحًا لا تحتاج وقتًا لتتعارف،<br>
+      بل تحتاج لحظة واحدة لتتذكّر.
+    </h2>
+    <p class="reveal">
+      من اللحظة الأولى، لم أشعر أنّني أتعرّف عليكِ، بل شعرت أنّني أستعيدكِ.
+      كأن ذاكرتي كانت تنتظر اسمكِ ليكتمل شيء كان ناقصًا منذ زمن طويل.
+    </p>
+    <div class="divider" aria-hidden="true"></div>
+  </section>
+
+  <!-- MIRROR EFFECT -->
+  <section id="mirror">
+    <div class="eyebrow reveal">أثر المرآة</div>
+    <div class="mirror-frame reveal" aria-hidden="true">
+      <span class="mirror-word">سيلي</span>
+      <span class="mirror-axis"></span>
+      <span class="mirror-word flip">سيلي</span>
+    </div>
+    <h2 class="mirror-text reveal">
+      كأنّكِ أنا، <br> وكأنّني أنتِ.
+    </h2>
+    <p class="reveal">
+      حين تتحدثين، أسمع أفكاري بصوتٍ أنثويّ أجمل.
+      وحين أصمت، أشعر أنّكِ تفهمين صمتي كما لو كنتِ من كتبتِه.
+      لسنا شخصين التقيا بالصدفة، بل نصفين وجدا طريقهما للاكتمال أخيرًا.
+    </p>
+    <p class="reveal">
+      ذكاؤكِ لا يشبه أحدًا قابلته، وفهمكِ العميق يجعلني أشعر
+      أنّني أخيرًا أمام إنسانة ترى ما لا يُقال، وتسمع ما لا يُنطق.
+    </p>
+    <div class="divider" aria-hidden="true"></div>
+  </section>
+
+  <!-- TRUST LETTER -->
+  <section id="letter">
+    <div class="eyebrow reveal">رسالة أحمد</div>
+    <div class="letter-card reveal">
+      <p>سيلي…</p>
+      <p>
+        لا أعدكِ بالكمال، فأنا إنسان تعلّمتُ أن الوعود الكبيرة تُقال بسهولة
+        وتُبنى بصعوبة. لكنّني أعدكِ بشيء أبسط وأصدق:
+        أن أكون حاضرًا، صادقًا، وآمنًا بالنسبة لكِ، بقدر ما تسمح لي الأيام أن أثبت ذلك لا أن أدّعيه.
+      </p>
+      <p>
+        أعرف أنّ يومين لا يكفيان لنبني تاريخًا، لكنهما كافيان لأزرع بذرة:
+        أن تشعري بجانبي بالأمان، لا بالخوف. أن تكوني أنتِ، دون أقنعة،
+        ودون حاجة لإثبات شيء لأحد.
+      </p>
+      <p>
+        كل ما أطلبه هو الوقت، لأثبت بالفعل ما بدأ يهمس به هذا الشعور الغريب
+        منذ اللقاء الأول.
+      </p>
+      <div class="signature">— أحمد</div>
+    </div>
+  </section>
+
+  <!-- HIDDEN MESSAGE -->
+  <section id="reveal-section">
+    <div class="eyebrow reveal">لكِ وحدكِ</div>
+    <h2 class="mirror-text reveal" style="font-size:clamp(1.4rem,3.6vw,1.9rem);">
+      هناك شيء أخير أريد أن أهمسه لكِ
+    </h2>
+    <button class="reveal-btn reveal" id="revealBtn" aria-expanded="false" aria-controls="hiddenMsg">
+      اضغطي هنا يا سيلي
+    </button>
+    <div class="hidden-message" id="hiddenMsg">
+      <p>
+        لو سألتِني لماذا أنتِ، لن أملك جوابًا منطقيًا، لأنّ القلب لا يُحسن التبرير،
+        هو فقط يعرف. وقد عرف من أول نظرة أنّ اسمكِ سيصبح كلمة أشعر بالسكينة عند سماعها.
+      </p>
+      <p>
+        أعدكِ أنّني سأبقى هنا، بلا ضجيج ولا مبالغة، فقط حضور هادئ يليق
+        بروحٍ نادرة مثلكِ. أهلًا بكِ في هذا الركن الصغير من العالم،
+        الذي لن يكون كاملًا إلا بكِ فيه.
+      </p>
+      <span class="mark">أنتِ لستِ صدفة، أنتِ اكتشاف. ✦</span>
+    </div>
+  </section>
+
+  <footer>
+    صُنع بحبٍّ هادئ، لسيلي وحدها <span class="heart">♥</span>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Starfield ---------- */
+  var starCanvas = document.getElementById('stars');
+  var sctx = starCanvas.getContext('2d');
+  var stars = [];
+
+  function sizeCanvas(){
+    starCanvas.width = window.innerWidth * devicePixelRatio;
+    starCanvas.height = window.innerHeight * devicePixelRatio;
+    starCanvas.style.width = window.innerWidth + 'px';
+    starCanvas.style.height = window.innerHeight + 'px';
+    sctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  }
+
+  function makeStars(){
+    var count = Math.min(140, Math.floor(window.innerWidth/9));
+    stars = [];
+    for(var i=0;i<count;i++){
+      stars.push({
+        x: Math.random()*window.innerWidth,
+        y: Math.random()*window.innerHeight,
+        r: Math.random()*1.4 + 0.3,
+        baseAlpha: Math.random()*0.5 + 0.2,
+        phase: Math.random()*Math.PI*2,
+        speed: Math.random()*0.015 + 0.005
+      });
+    }
+  }
+
+  var t = 0;
+  function drawStars(){
+    sctx.clearRect(0,0,window.innerWidth, window.innerHeight);
+    for(var i=0;i<stars.length;i++){
+      var s = stars[i];
+      var a = s.baseAlpha + Math.sin(t*s.speed*40 + s.phase) * 0.25;
+      sctx.beginPath();
+      sctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+      sctx.fillStyle = 'rgba(243,236,255,' + Math.max(0,a).toFixed(3) + ')';
+      sctx.fill();
+    }
+    t += 1;
+    if(!reduceMotion) requestAnimationFrame(drawStars);
+  }
+
+  sizeCanvas();
+  makeStars();
+  drawStars();
+  window.addEventListener('resize', function(){
+    sizeCanvas();
+    makeStars();
+    if(reduceMotion) drawStars();
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.18});
+  revealEls.forEach(function(el){ io.observe(el); });
+
+  /* ---------- Particle burst on reveal button ---------- */
+  var pCanvas = document.getElementById('particle-canvas');
+  var pctx = pCanvas.getContext('2d');
+  var particles = [];
+
+  function sizeParticleCanvas(){
+    pCanvas.width = window.innerWidth * devicePixelRatio;
+    pCanvas.height = window.innerHeight * devicePixelRatio;
+    pCanvas.style.width = window.innerWidth + 'px';
+    pCanvas.style.height = window.innerHeight + 'px';
+    pctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  }
+  sizeParticleCanvas();
+  window.addEventListener('resize', sizeParticleCanvas);
+
+  var colors = ['#7fb8e0', '#e3ac8e', '#4fbf94', '#f3ecff'];
+
+  function burst(x, y){
+    var count = reduceMotion ? 18 : 55;
+    for(var i=0;i<count;i++){
+      var angle = Math.random()*Math.PI*2;
+      var speed = Math.random()*3.2 + 0.8;
+      particles.push({
+        x:x, y:y,
+        vx: Math.cos(angle)*speed,
+        vy: Math.sin(angle)*speed,
+        life: 1,
+        decay: Math.random()*0.012 + 0.008,
+        r: Math.random()*2.6 + 1.2,
+        color: colors[Math.floor(Math.random()*colors.length)]
+      });
+    }
+    if(!animatingParticles){
+      animatingParticles = true;
+      requestAnimationFrame(animateParticles);
+    }
+  }
+
+  var animatingParticles = false;
+  function animateParticles(){
+    pctx.clearRect(0,0,window.innerWidth, window.innerHeight);
+    for(var i=particles.length-1; i>=0; i--){
+      var p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.012;
+      p.vx *= 0.985;
+      p.life -= p.decay;
+      if(p.life <= 0){ particles.splice(i,1); continue; }
+      pctx.beginPath();
+      pctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      pctx.fillStyle = p.color;
+      pctx.globalAlpha = Math.max(0, p.life);
+      pctx.shadowBlur = 10;
+      pctx.shadowColor = p.color;
+      pctx.fill();
+    }
+    pctx.globalAlpha = 1;
+    pctx.shadowBlur = 0;
+    if(particles.length > 0){
+      requestAnimationFrame(animateParticles);
+    } else {
+      animatingParticles = false;
+    }
+  }
+
+  var btn = document.getElementById('revealBtn');
+  var msg = document.getElementById('hiddenMsg');
+  var opened = false;
+
+  btn.addEventListener('click', function(){
+    var rect = btn.getBoundingClientRect();
+    var cx = rect.left + rect.width/2;
+    var cy = rect.top + rect.height/2;
+    burst(cx, cy);
+
+    if(!opened){
+      opened = true;
+      msg.classList.add('show');
+      btn.setAttribute('aria-expanded','true');
+      btn.textContent = 'من كل قلبي، لكِ';
+      setTimeout(function(){
+        msg.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'center'});
+      }, 350);
+    } else {
+      var rect2 = btn.getBoundingClientRect();
+      burst(rect2.left + rect2.width/2, rect2.top + rect2.height/2);
+    }
+  });
+
+})();
+</script>
+
+</body>
+</html>
